@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7.4              # 🔥 última versión estable al 2025
+    container_name: redis_latest
+    restart: always               # se reinicia automáticamente al arrancar Docker
+    ports:
+      - "6379:6379"               # expone el puerto de Redis
+    command: ["redis-server", "--appendonly", "yes"]  # activa persistencia AOF
+    volumes:
+      - redis_data:/data          # volumen persistente
+    networks:
+      - my_shared_network         # usa la misma red compartida
+
+volumes:
+  redis_data:
+
+networks:
+  my_shared_network:
+    external: true                # usa la red ya existente
