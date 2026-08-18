@@ -2,7 +2,7 @@ version: "3.9"
 
 services:
   redis:
-    image: redis:7.4              # 🔥 última versión estable al 2025
+    image: redis:8             # 🔥 última versión estable al 2025
     container_name: redis_latest
     restart: always               # se reinicia automáticamente al arrancar Docker
     ports:
